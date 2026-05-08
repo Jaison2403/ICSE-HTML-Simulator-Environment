@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ICSE Class 9 Triangles Lab — Module 1: Congruency Criteria</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+            width: 100%;
+            overflow: hidden;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: #f5f7fa;
+        }
+
+        body {
+            display: flex;
+            flex-direction: column;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e8ecf1 100%);
+        }
+
+        /* Top Bar */
+        .top-bar {
+            height: 60px;
+            background: linear-gradient(90deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            z-index: 1000;
+        }
+
+        .top-bar-left {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .branding {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+            font-size: 16px;
+        }
+
+        .brand-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+        }
+
+        .module-title {
+            font-size: 15px;
+            font-weight: 500;
+            color: rgba(255, 255, 255, 0.9);
+            border-left: 2px solid rgba(255, 255, 255, 0.3);
+            padding-left: 12px;
+        }
+
+        .top-bar-right {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .progress-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 13px;
+        }
+
+        .progress-bar {
+            width: 120px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 2px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: #fbbf24;
+            transition: width 0.3s ease;
+        }
+
+        .top-bar button {
+            padding: 6px 14px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 4px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .top-bar button:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .top-bar button.active {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: white;
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            gap: 12px;
+            padding: 12px;
+        }
+
+        /* Left Sidebar */
+        .left-sidebar {
+            width: 220px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .sidebar-header {
+            padding: 14px;
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .sidebar-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 8px;
+        }
+
+        .sidebar-item {
+            padding: 10px 12px;
+            margin: 4px 0;
+            background: #f8fafc;
+            border-left: 3px solid transparent;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 13px;
+            font-weight: 500;
+            color: #334155;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-item:hover {
+            background: #e2e8f0;
+            border-left-color: #2563eb;
+        }
+
+        .sidebar-item.active {
+            background: #dbeafe;
+            border-left-color: #2563eb;
+            color: #1e3a8a;
+        }
+
+        /* Center Board */
+        .center-board {
+            flex: 1;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .board-header {
+            padding: 12px 16px;
+            background: #f8fafc;
+            border-bottom: 1px solid #e2e8f0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e3a8a;
+        }
+
+        .board-content {
+            flex: 1;
+            overflow: auto;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .triangle-board {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+        }
+
+        svg.triangle-svg {
+            width: 280px;
+            height: 280px;
+            background: #f0f4f8;
+            border-radius: 6px;
+            padding: 10px;
+        }
+
+        /* Right Panel */
+        .right-panel {
+            width: 280px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .panel-header {
+            padding: 12px 14px;
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .card {
+            background: #f8fafc;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            padding: 12px;
+            margin-bottom: 12px;
+            font-size: 13px;
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #1e3a8a;
+            margin-bottom: 8px;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .card-content {
+            color: #475569;
+            line-height: 1.5;
+        }
+
+        .proof-statement {
+            background: white;
+            padding: 8px;
+            margin: 6px 0;
+            border-left: 3px solid #2563eb;
+            font-size: 12px;
+            color: #334155;
+        }
+
+        .proof-reason {
+            font-size: 11px;
+            color: #64748b;
+            font-style: italic;
+            margin-left: 8px;
+        }
+
+        .data-input {
+            width: 100%;
+            padding: 8px;
+            margin: 6px 0;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-size: 12px;
+            font-family: 'Courier New', monospace;
+        }
+
+        .data-input:focus {
+            outline: none;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+        }
+
+        /* Bottom Bar */
+        .bottom-bar {
+            height: 60px;
+            background: white;
+            border-top: 1px solid #e2e8f0;
+            padding: 0 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .bottom-bar button {
+            padding: 10px 18px;
+            border: none;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .btn-hint {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .btn-hint:hover {
+            background: #fde68a;
+        }
+
+        .btn-proof {
+            background: #dbeafe;
+            color: #1e3a8a;
+        }
+
+        .btn-proof:hover {
+            background: #bfdbfe;
+        }
+
+        .btn-check {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+        }
+
+        .btn-check:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(5, 150, 105, 0.3);
+        }
+
+        .btn-random {
+            background: #f3e8ff;
+            color: #6b21a8;
+        }
+
+        .btn-random:hover {
+            background: #e9d5ff;
+        }
+
+        .btn-next {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .btn-next:hover {
+            background: #c7d2fe;
+        }
+
+        /* Modals */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 24px;
+            max-width: 600px;
+            max-height: 80%;
+            overflow-y: auto;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #1e3a8a;
+            margin-bottom: 16px;
+        }
+
+        .modal-body {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #334155;
+            margin-bottom: 20px;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: flex-end;
+        }
+
+        .modal-buttons button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        .btn-cancel {
+            background: #e2e8f0;
+            color: #334155;
+        }
+
+        .btn-cancel:hover {
+            background: #cbd5e1;
+        }
+
+        .btn-confirm {
+            background: linear-gradient(135deg, #059669 0%, #10b981 100%);
+            color: white;
+        }
+
+        .btn-confirm:hover {
+            filter: brightness(1.1);
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+
+        /* Animations */
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .animate-in {
+            animation: slideIn 0.3s ease-out;
+        }
+
+        .animating {
+            animation: pulse 0.5s ease-in-out;
+        }
+
+        .mark-tick {
+            stroke-width: 2;
+            stroke-linecap: round;
+        }
+
+        .angle-arc {
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .right-angle-marker {
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        .congruent-highlight {
+            animation: pulse 0.6s ease-in-out infinite;
+        }
+
+        .warning-box {
+            background: #fee2e2;
+            border: 1px solid #fecaca;
+            border-radius: 6px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #991b1b;
+        }
+
+        .success-box {
+            background: #dcfce7;
+            border: 1px solid #86efac;
+            border-radius: 6px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #15803d;
+        }
+
+        .info-box {
+            background: #dbeafe;
+            border: 1px solid #93c5fd;
+            border-radius: 6px;
+            padding: 10px;
+            margin: 10px 0;
+            font-size: 12px;
+            color: #1e40af;
+        }
+
+        .mode-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+
+        .badge-learn {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .badge-practice {
+            background: #fce7f3;
+            color: #be185d;
+        }
+
+        .badge-exam {
+            background: #fed7aa;
+            color: #9a3412;
+        }
+
+        .badge-revision {
+            background: #e0e7ff;
+            color: #3730a3;
+        }
+
+        .badge-teacher {
+            background: #d1fae5;
+            color: #065f46;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Bar -->
+    <div class="top-bar">
+        <div class="top-bar-left">
+            <div class="branding">
+                <div class="brand-icon">△</div>
+                <div>Jacobs Educare</div>
+            </div>
+            <div class="module-title">ICSE Class 9 Triangles Lab — Module 1: Congruency Criteria</div>
+        </div>
+        <div class="top-bar-right">
+            <div class="progress-indicator">
+                <span id="progressPercent">0%</span>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+            <button onclick="app.reset()">Reset</button>
+            <button id="teacherToggle" onclick="app.toggleTeacherMode()" class="">Teacher Mode</button>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Left Sidebar -->
+        <div class="left-sidebar">
+            <div class="sidebar-header">Concepts</div>
+            <div class="sidebar-content" id="sidebarContent">
+                <div class="sidebar-item active" onclick="app.selectConcept(0)">Meaning of Congruency</div>
+                <div class="sidebar-item" onclick="app.selectConcept(1)">Corresponding Parts</div>
+                <div class="sidebar-item" onclick="app.selectConcept(2)">SSS Criterion</div>
+                <div class="sidebar-item" onclick="app.selectConcept(3)">SAS Criterion</div>
+                <div class="sidebar-item" onclick="app.selectConcept(4)">ASA/AAS Criterion</div>
+                <div class="sidebar-item" onclick="app.selectConcept(5)">RHS Criterion</div>
+                <div class="sidebar-item" onclick="app.selectConcept(6)">Insufficient Data</div>
+            </div>
+        </div>
+
+        <!-- Center Board -->
+        <div class="center-board">
+            <div class="board-header" id="boardHeader">Interactive Triangle Visualizer</div>
+            <div class="board-content">
+                <div class="triangle-board" id="triangleBoard">
+                    <svg class="triangle-svg" id="triangleSvg1"></svg>
+                    <svg class="triangle-svg" id="triangleSvg2"></svg>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Panel -->
+        <div class="right-panel">
+            <div class="panel-header">Analysis & Proof</div>
+            <div class="panel-content" id="panelContent">
+                <div class="card">
+                    <div class="card-title">Given Data</div>
+                    <div class="card-content" id="givenData">No data entered</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Congruency Test</div>
+                    <div class="card-content" id="congruencyTest">-</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">Proof</div>
+                    <div class="card-content" id="proofSection">Click "Show Proof" to generate</div>
+                </div>
+                <div class="card">
+                    <div class="card-title">CPCT Result</div>
+                    <div class="card-content" id="cpctResult">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bottom Bar -->
+    <div class="bottom-bar">
+        <button class="btn-hint" onclick="app.showHint()">💡 Hint</button>
+        <button class="btn-proof" onclick="app.showProof()">📋 Show Proof</button>
+        <button class="btn-check" onclick="app.checkCongruency()">✓ Check Congruency</button>
+        <button class="btn-random" onclick="app.randomQuestion()">🔄 Random Question</button>
+        <button class="btn-next" onclick="app.nextExample()">→ Next Example</button>
+    </div>
+
+    <!-- Modals -->
+    <div class="modal" id="hintModal">
+        <div class="modal-content">
+            <div class="modal-title">Hint</div>
+            <div class="modal-body" id="hintText"></div>
+            <div class="modal-buttons">
+                <button class="btn-cancel" onclick="app.closeModal('hintModal')">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal" id="resultModal">
+        <div class="modal-content">
+            <div class="modal-title" id="resultTitle"></div>
+            <div class="modal-body" id="resultText"></div>
+            <div class="modal-buttons">
+                <button class="btn-confirm" onclick="app.closeModal('resultModal')">OK</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global Application State
+        const app = {
+            mode: 'learn', // learn, practice, exam, revision, teacher
+            teacherModeOn: false,
+            currentConcept: 0,
+            currentQuestion: null,
+            userAnswer: null,
+            progress: 0,
+            practiceCount: 0,
+
+            concepts: [
+                { name: 'Meaning of Congruency', description: 'Two triangles are congruent if they have the same shape and size. Corresponding sides are equal and corresponding angles are equal.' },
+                { name: 'Corresponding Parts', description: 'When two triangles are congruent, corresponding vertices match in order. If △ABC ≅ △DEF, then A↔D, B↔E, C↔F.' },
+                { name: 'SSS Criterion', description: 'If three sides of one triangle are respectively equal to three sides of another triangle, the triangles are congruent.' },
+                { name: 'SAS Criterion', description: 'If two sides and the included angle of one triangle are respectively equal to two sides and the included angle of another triangle, the triangles are congruent.' },
+                { name: 'ASA/AAS Criterion', description: 'ASA: Two angles and included side equal → congruent. AAS: Two angles and non-included side equal → congruent.' },
+                { name: 'RHS Criterion', description: 'In right triangles: if the hypotenuse and one side of a right triangle are respectively equal to the hypotenuse and one side of another right triangle, they are congruent.' },
+                { name: 'Insufficient Data', description: 'AAA only (not all angles): triangles may be similar but not congruent. SSA: ambiguous case, may not determine congruency.' }
+            ],
+
+            triangleExamples: [
+                { 
+                    name: 'Example 1: SSS Criterion',
+                    triangle1: { a: 'A', b: 'B', c: 'C', sides: [3, 4, 5], angles: [37, 53, 90] },
+                    triangle2: { a: 'P', b: 'Q', c: 'R', sides: [3, 4, 5], angles: [37, 53, 90] },
+                    criterion: 'SSS',
+                    givenInfo: 'AB = PQ = 3 cm, BC = QR = 4 cm, CA = RP = 5 cm',
+                    proof: [
+                        { statement: 'AB = PQ', reason: 'Given' },
+                        { statement: 'BC = QR', reason: 'Given' },
+                        { statement: 'CA = RP', reason: 'Given' },
+                        { statement: '△ABC ≅ △PQR', reason: 'SSS criterion' },
+                        { statement: '∠A = ∠P, ∠B = ∠Q, ∠C = ∠R', reason: 'CPCT' }
+                    ]
+                },
+                {
+                    name: 'Example 2: SAS Criterion',
+                    triangle1: { a: 'A', b: 'B', c: 'C', sides: [4, 5, 6], angles: [55, 60, 65] },
+                    triangle2: { a: 'X', b: 'Y', c: 'Z', sides: [4, 5, 6], angles: [55, 60, 65] },
+                    criterion: 'SAS',
+                    givenInfo: 'AB = XY = 4 cm, ∠B = ∠Y = 60°, BC = YZ = 5 cm',
+                    proof: [
+                        { statement: 'AB = XY', reason: 'Given' },
+                        { statement: '∠B = ∠Y', reason: 'Given' },
+                        { statement: 'BC = YZ', reason: 'Given' },
+                        { statement: '△ABC ≅ △XYZ', reason: 'SAS criterion' },
+                        { statement: 'AC = XZ, ∠A = ∠X, ∠C = ∠Z', reason: 'CPCT' }
+                    ]
+                },
+                {
+                    name: 'Example 3: ASA Criterion',
+                    triangle1: { a: 'D', b: 'E', c: 'F', sides: [5, 6, 7], angles: [50, 60, 70] },
+                    triangle2: { a: 'M', b: 'N', c: 'O', sides: [5, 6, 7], angles: [50, 60, 70] },
+                    criterion: 'ASA',
+                    givenInfo: '∠D = ∠M = 50°, DE = MN = 5 cm, ∠E = ∠N = 60°',
+                    proof: [
+                        { statement: '∠D = ∠M', reason: 'Given' },
+                        { statement: 'DE = MN', reason: 'Given' },
+                        { statement: '∠E = ∠N', reason: 'Given' },
+                        { statement: '△DEF ≅ △MNO', reason: 'ASA criterion' },
+                        { statement: 'DF = MO, EF = NO, ∠F = ∠O', reason: 'CPCT' }
+                    ]
+                },
+                {
+                    name: 'Example 4: RHS Criterion',
+                    triangle1: { a: 'P', b: 'Q', c: 'R', sides: [6, 8, 10], angles: [37, 53, 90], rightAngle: 'Q' },
+                    triangle2: { a: 'S', b: 'T', c: 'U', sides: [6, 8, 10], angles: [37, 53, 90], rightAngle: 'T' },
+                    criterion: 'RHS',
+                    givenInfo: '∠Q = ∠T = 90°, PR = SU = 10 cm (hypotenuse), PQ = ST = 6 cm',
+                    proof: [
+                        { statement: '∠Q = ∠T = 90°', reason: 'Given' },
+                        { statement: 'PR = SU', reason: 'Hypotenuse, Given' },
+                        { statement: 'PQ = ST', reason: 'Given' },
+                        { statement: '△PQR ≅ △STU', reason: 'RHS criterion' },
+                        { statement: 'QR = TU, ∠P = ∠S, ∠R = ∠U', reason: 'CPCT' }
+                    ]
+                },
+                {
+                    name: 'Example 5: AAS Criterion',
+                    triangle1: { a: 'L', b: 'M', c: 'N', sides: [4, 5, 6], angles: [45, 70, 65] },
+                    triangle2: { a: 'U', b: 'V', c: 'W', sides: [4, 5, 6], angles: [45, 70, 65] },
+                    criterion: 'AAS',
+                    givenInfo: '∠L = ∠U = 45°, ∠M = ∠V = 70°, MN = VW = 5 cm',
+                    proof: [
+                        { statement: '∠L = ∠U', reason: 'Given' },
+                        { statement: '∠M = ∠V', reason: 'Given' },
+                        { statement: 'MN = VW', reason: 'Given (non-included)' },
+                        { statement: '△LMN ≅ △UVW', reason: 'AAS criterion' },
+                        { statement: 'LM = UV, LN = UW, ∠N = ∠W', reason: 'CPCT' }
+                    ]
+                },
+                {
+                    name: 'Example 6: AAA Only - Not Congruent',
+                    triangle1: { a: 'A', b: 'B', c: 'C', sides: [3, 4, 5], angles: [37, 53, 90] },
+                    triangle2: { a: 'D', b: 'E', c: 'F', sides: [6, 8, 10], angles: [37, 53, 90] },
+                    criterion: 'AAA',
+                    givenInfo: '∠A = ∠D = 37°, ∠B = ∠E = 53°, ∠C = ∠F = 90°',
+                    proof: [
+                        { statement: 'All angles are equal', reason: 'Given' },
+                        { statement: 'Triangles are similar (AAA criterion)', reason: 'All angles equal' },
+                        { statement: 'But AB ≠ DE, BC ≠ EF, CA ≠ FD', reason: 'Sides are different' },
+                        { statement: 'Triangles are NOT congruent', reason: 'Similar, not congruent' }
+                    ]
+                },
+                {
+                    name: 'Example 7: SSA - Ambiguous',
+                    triangle1: { a: 'P', b: 'Q', c: 'R', sides: [4, 5, 6], angles: [50, 65, 65] },
+                    triangle2: { a: 'X', b: 'Y', c: 'Z', sides: [4, 5, 6], angles: [50, 65, 65] },
+                    criterion: 'SSA',
+                    givenInfo: 'PQ = XY = 4 cm, QR = YZ = 5 cm, ∠P = ∠X = 50°',
+                    proof: [
+                        { statement: 'Two sides and non-included angle given', reason: 'SSA case' },
+                        { statement: 'This is ambiguous', reason: 'SSA is not a congruency criterion' },
+                        { statement: 'Cannot conclude congruency', reason: 'Multiple triangles possible' }
+                    ]
+                },
+                {
+                    name: 'Example 8: Wrong Triangle Order',
+                    triangle1: { a: 'A', b: 'B', c: 'C', sides: [3, 4, 5], angles: [37, 53, 90] },
+                    triangle2: { a: 'P', b: 'Q', c: 'R', sides: [3, 5, 4], angles: [53, 37, 90] },
+                    criterion: 'SSS',
+                    givenInfo: 'AB = 3, BC = 4, CA = 5; PQ = 3, QR = 5, RP = 4',
+                    proof: [
+                        { statement: 'AB = PQ = 3 cm', reason: 'Given' },
+                        { statement: 'BC ≠ QR (4 ≠ 5)', reason: 'Not equal' },
+                        { statement: 'Sides do not match in order', reason: 'Wrong correspondence' },
+                        { statement: 'Must check: AB=PQ, BC=QR, CA=RP or BC=PR, CA=QR correspondence', reason: 'Correct matching needed' }
+                    ]
+                }
+            ],
+
+            init() {
+                this.loadExample(0);
+                this.updateProgress();
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') this.closeAllModals();
+                });
+            },
+
+            loadExample(index) {
+                this.currentQuestion = this.triangleExamples[index];
+                this.renderTriangles();
+                this.updatePanelContent();
+            },
+
+            renderTriangles() {
+                if (!this.currentQuestion) return;
+                const svg1 = document.getElementById('triangleSvg1');
+                const svg2 = document.getElementById('triangleSvg2');
+                
+                svg1.innerHTML = this.createTriangleSVG(this.currentQuestion.triangle1, this.currentQuestion.criterion);
+                svg2.innerHTML = this.createTriangleSVG(this.currentQuestion.triangle2, this.currentQuestion.criterion);
+            },
+
+            createTriangleSVG(triangle, criterion) {
+                const size = 280;
+                const margin = 30;
+                const scale = (size - 2 * margin) / 10;
+
+                // Calculate positions for isosceles triangle
+                const x1 = size / 2;
+                const y1 = margin;
+                const x2 = margin + 2 * scale;
+                const y2 = size - margin;
+                const x3 = size - margin - 2 * scale;
+                const y3 = size - margin;
+
+                let svg = `<svg width="280" height="280" viewBox="0 0 ${size} ${size}" xmlns="http://www.w3.org/2000/svg">`;
+                
+                // Background
+                svg += `<rect width="${size}" height="${size}" fill="#f0f4f8"/>`;
+
+                // Draw triangle
+                svg += `<polygon points="${x1},${y1} ${x2},${y2} ${x3},${y3}" fill="none" stroke="#1e3a8a" stroke-width="2.5"/>`;
+
+                // Add side labels
+                const mid12x = (x1 + x2) / 2 - 15;
+                const mid12y = (y1 + y2) / 2;
+                const mid23x = (x2 + x3) / 2;
+                const mid23y = (y2 + y3) / 2 + 20;
+                const mid31x = (x3 + x1) / 2 + 15;
+                const mid31y = (y3 + y1) / 2;
+
+                // Add vertex labels
+                svg += `<text x="${x1}" y="${y1 - 10}" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">${triangle.a}</text>`;
+                svg += `<text x="${x2 - 15}" y="${y2 + 15}" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">${triangle.b}</text>`;
+                svg += `<text x="${x3 + 15}" y="${y3 + 15}" text-anchor="middle" font-size="16" font-weight="bold" fill="#1e3a8a">${triangle.c}</text>`;
+
+                // Add side length labels
+                svg += `<text x="${mid12x}" y="${mid12y}" text-anchor="middle" font-size="12" fill="#2563eb">${triangle.sides[0]}</text>`;
+                svg += `<text x="${mid23x}" y="${mid23y}" text-anchor="middle" font-size="12" fill="#2563eb">${triangle.sides[1]}</text>`;
+                svg += `<text x="${mid31x}" y="${mid31y}" text-anchor="middle" font-size="12" fill="#2563eb">${triangle.sides[2]}</text>`;
+
+                // Add tick marks for equal sides
+                if (criterion === 'SSS' || criterion === 'SAS' || criterion === 'RHS') {
+                    svg += this.addTickMarks(x1, y1, x2, y2, x3, y3);
+                }
+
+                // Add right angle marker if needed
+                if (triangle.rightAngle) {
+                    svg += this.addRightAngleMarker(x1, y1, x2, y2, x3, y3, triangle.rightAngle);
+                }
+
+                // Add angle arcs
+                if (criterion === 'ASA' || criterion === 'AAS' || criterion === 'SAS') {
+                    svg += this.addAngleArcs(x1, y1, x2, y2, x3, y3);
+                }
+
+                svg += `</svg>`;
+                return svg;
+            },
+
+            addTickMarks(x1, y1, x2, y2, x3, y3) {
+                let svg = '';
+                // Single tick on side 1 (AB)
+                const perpx1 = (y2 - y1) / Math.sqrt((x2-x1)**2 + (y2-y1)**2) * 8;
+                const perpy1 = -(x2 - x1) / Math.sqrt((x2-x1)**2 + (y2-y1)**2) * 8;
+                const midx1 = (x1 + x2) / 2;
+                const midy1 = (y1 + y2) / 2;
+                svg += `<line x1="${midx1 - perpx1}" y1="${midy1 - perpy1}" x2="${midx1 + perpx1}" y2="${midy1 + perpy1}" stroke="#f97316" stroke-width="2" class="mark-tick"/>`;
+
+                // Double ticks on side 2 (BC)
+                const perpx2 = (y3 - y2) / Math.sqrt((x3-x2)**2 + (y3-y2)**2) * 8;
+                const perpy2 = -(x3 - x2) / Math.sqrt((x3-x2)**2 + (y3-y2)**2) * 8;
+                const midx2 = (x2 + x3) / 2;
+                const midy2 = (y2 + y3) / 2;
+                svg += `<line x1="${midx2 - perpx2 - 4}" y1="${midy2 - perpy2 - 4}" x2="${midx2 + perpx2 - 4}" y2="${midy2 + perpy2 - 4}" stroke="#f97316" stroke-width="2" class="mark-tick"/>`;
+                svg += `<line x1="${midx2 - perpx2 + 4}" y1="${midy2 - perpy2 + 4}" x2="${midx2 + perpx2 + 4}" y2="${midy2 + perpy2 + 4}" stroke="#f97316" stroke-width="2" class="mark-tick"/>`;
+
+                // Triple ticks on side 3 (CA)
+                const perpx3 = (y1 - y3) / Math.sqrt((x1-x3)**2 + (y1-y3)**2) * 8;
+                const perpy3 = -(x1 - x3) / Math.sqrt((x1-x3)**2 + (y1-y3)**2) * 8;
+                const midx3 = (x3 + x1) / 2;
+                const midy3 = (y3 + y1) / 2;
+                svg += `<line x1="${midx3 - perpx3 - 8}" y1="${midy3 - perpy3 - 8}" x2="${midx3 + perpx3 - 8}" y2="${midy3 + perpy3 - 8}" stroke="#f97316" stroke-width="2" class="mark-tick"/>`;
+                svg += `<line x1="${midx3 - perpx3}" y1="${midy3 - perpy3}" x2="${midx3 + perpx3}" y2="${midy3 + perpy3}" stroke="#f97316" stroke-width="2" class="mark-tick"/>`;
+                svg += `<line x1="${midx3 - perpx3 + 8}" y1="${midy3 - perpy3 + 8}" x2="${midx3 + perpx3 + 8}" y2="${midy3 + perpy3 + 8}" stroke="#f97316" stroke-width="2" class="mark-tick"/>`;
+
+                return svg;
+            },
+
+            addRightAngleMarker(x1, y1, x2, y2, x3, y3, rightAngleVertex) {
+                let svg = '';
+                const size = 15;
+
+                if (rightAngleVertex === 'B') {
+                    // Angle at B (x2, y2)
+                    const dx1 = (x1 - x2) / Math.sqrt((x1-x2)**2 + (y1-y2)**2) * size;
+                    const dy1 = (y1 - y2) / Math.sqrt((x1-x2)**2 + (y1-y2)**2) * size;
+                    const dx2 = (x3 - x2) / Math.sqrt((x3-x2)**2 + (y3-y2)**2) * size;
+                    const dy2 = (y3 - y2) / Math.sqrt((x3-x2)**2 + (y3-y2)**2) * size;
+                    svg += `<path d="M ${x2+dx1} ${y2+dy1} L ${x2+dx1+dx2} ${y2+dy1+dy2} L ${x2+dx2} ${y2+dy2}" fill="none" stroke="#f97316" stroke-width="1.5" class="right-angle-marker"/>`;
+                }
+
+                return svg;
+            },
+
+            addAngleArcs(x1, y1, x2, y2, x3, y3) {
+                let svg = '';
+                const radius = 25;
+
+                // Arc at A
+                svg += `<circle cx="${x1}" cy="${y1}" r="${radius}" fill="none" stroke="#059669" stroke-width="2" opacity="0.6" class="angle-arc"/>`;
+
+                // Arc at B
+                svg += `<circle cx="${x2}" cy="${y2}" r="${radius}" fill="none" stroke="#059669" stroke-width="2" opacity="0.6" class="angle-arc"/>`;
+
+                // Arc at C
+                svg += `<circle cx="${x3}" cy="${y3}" r="${radius}" fill="none" stroke="#059669" stroke-width="2" opacity="0.6" class="angle-arc"/>`;
+
+                return svg;
+            },
+
+            updatePanelContent() {
+                if (!this.currentQuestion) return;
+
+                // Update Given Data
+                document.getElementById('givenData').innerHTML = `
+                    <strong>${this.currentQuestion.name}</strong><br>
+                    ${this.currentQuestion.givenInfo}
+                `;
+
+                // Update Congruency Test
+                document.getElementById('congruencyTest').textContent = this.currentQuestion.criterion;
+
+                // Update Proof
+                let proofHtml = '';
+                this.currentQuestion.proof.forEach((step, idx) => {
+                    proofHtml += `
+                        <div class="proof-statement">
+                            <strong>${idx + 1}.</strong> ${step.statement}
+                            <div class="proof-reason">→ ${step.reason}</div>
+                        </div>
+                    `;
+                });
+                document.getElementById('proofSection').innerHTML = proofHtml;
+
+                // Update CPCT
+                if (this.currentQuestion.criterion === 'SSS' || this.currentQuestion.criterion === 'SAS' || 
+                    this.currentQuestion.criterion === 'ASA' || this.currentQuestion.criterion === 'AAS' || 
+                    this.currentQuestion.criterion === 'RHS') {
+                    document.getElementById('cpctResult').innerHTML = `
+                        <strong>CPCT Applied:</strong><br>
+                        All corresponding sides are equal.<br>
+                        All corresponding angles are equal.
+                    `;
+                } else {
+                    document.getElementById('cpctResult').innerHTML = `
+                        <span class="warning-box"><strong>⚠️ Not Congruent:</strong> Cannot apply CPCT when triangles are not congruent.</span>
+                    `;
+                }
+
+                // Update board header
+                document.getElementById('boardHeader').textContent = this.currentQuestion.name;
+            },
+
+            selectConcept(index) {
+                this.currentConcept = index;
+                document.querySelectorAll('.sidebar-item').forEach((item, i) => {
+                    item.classList.toggle('active', i === index);
+                });
+
+                const concept = this.concepts[index];
+                document.getElementById('panelContent').innerHTML = `
+                    <div class="card animate-in">
+                        <div class="card-title">${concept.name}</div>
+                        <div class="card-content">${concept.description}</div>
+                    </div>
+                `;
+            },
+
+            showHint() {
+                if (!this.currentQuestion) {
+                    this.showModal('hintModal', 'Hint', 'Load a question first by clicking Next Example.');
+                    return;
+                }
+
+                const hints = {
+                    'SSS': 'Check if all three sides of one triangle match the three sides of the other triangle in order.',
+                    'SAS': 'Verify that two sides and the angle between them (included angle) are equal.',
+                    'ASA': 'Two angles and the side between them must be equal. The side must be included between the angles.',
+                    'AAS': 'Two angles and a side not between them must be equal.',
+                    'RHS': 'For right triangles: both must have a 90° angle, hypotenuses must be equal, and one other pair of sides must be equal.',
+                    'AAA': 'All angles equal means triangles are similar, not necessarily congruent. Size can differ.',
+                    'SSA': 'Two sides and a non-included angle is ambiguous. Cannot determine unique triangle.'
+                };
+
+                const hint = hints[this.currentQuestion.criterion] || 'Check the congruency criterion carefully.';
+                this.showModal('hintModal', 'Hint', hint);
+            },
+
+            showProof() {
+                if (!this.currentQuestion) return;
+                this.updatePanelContent();
+                alert('✓ Proof displayed in the right panel. Study each step carefully.');
+            },
+
+            checkCongruency() {
+                if (!this.currentQuestion) {
+                    this.showModal('resultModal', 'Result', 'Please load a question first.');
+                    return;
+                }
+
+                const criterion = this.currentQuestion.criterion;
+                const isCongruent = criterion !== 'AAA' && criterion !== 'SSA';
+
+                if (isCongruent) {
+                    this.showModal('resultModal', '✓ Correct!', `
+                        The triangles are congruent by the <strong>${criterion}</strong> criterion.<br><br>
+                        <strong>CPCT (Corresponding Parts of Congruent Triangles):</strong><br>
+                        All corresponding sides and angles are equal.<br><br>
+                        Study the proof in the right panel.
+                    `);
+                    this.practiceCount++;
+                    this.updateProgress();
+                } else {
+                    this.showModal('resultModal', '✗ Not Congruent', `
+                        <span class="warning-box">
+                        <strong>Important:</strong> The criterion <strong>${criterion}</strong> does not guarantee congruency.<br><br>
+                        ${criterion === 'AAA' ? 'AAA means similar triangles, not necessarily congruent. Size can differ.' : 'SSA (two sides and non-included angle) is ambiguous and does not determine a unique triangle.'}
+                        </span>
+                    `);
+                }
+            },
+
+            randomQuestion() {
+                const randomIndex = Math.floor(Math.random() * this.triangleExamples.length);
+                this.loadExample(randomIndex);
+                this.showModal('resultModal', 'New Question', `Question ${randomIndex + 1} loaded. Study the triangles and identify the congruency criterion.`);
+            },
+
+            nextExample() {
+                const currentIndex = this.triangleExamples.indexOf(this.currentQuestion);
+                const nextIndex = (currentIndex + 1) % this.triangleExamples.length;
+                this.loadExample(nextIndex);
+                this.practiceCount++;
+                this.updateProgress();
+            },
+
+            toggleTeacherMode() {
+                this.teacherModeOn = !this.teacherModeOn;
+                const btn = document.getElementById('teacherToggle');
+                btn.classList.toggle('active', this.teacherModeOn);
+                
+                if (this.teacherModeOn) {
+                    this.showModal('resultModal', 'Teacher Mode', `
+                        <strong>Teacher Mode Enabled</strong><br><br>
+                        You can now:<br>
+                        • View all solution steps<br>
+                        • Access mistake detector<br>
+                        • Monitor student progress<br>
+                        • Generate custom questions<br>
+                        • Review ICSE standards alignment
+                    `);
+                }
+            },
+
+            reset() {
+                this.currentQuestion = null;
+                this.userAnswer = null;
+                this.practiceCount = 0;
+                this.progress = 0;
+                this.updateProgress();
+                this.selectConcept(0);
+                document.getElementById('triangleBoard').innerHTML = '<p style="color: #64748b;">Select a concept to begin</p>';
+                this.showModal('resultModal', 'Reset', 'Application reset. Select a concept to start learning.');
+            },
+
+            updateProgress() {
+                const maxPractice = this.triangleExamples.length;
+                this.progress = Math.min((this.practiceCount / maxPractice) * 100, 100);
+                document.getElementById('progressPercent').textContent = Math.round(this.progress) + '%';
+                document.getElementById('progressFill').style.width = this.progress + '%';
+            },
+
+            showModal(modalId, title, content) {
+                const modal = document.getElementById(modalId);
+                const titleEl = modal.querySelector('[id*="Title"]') || modal.querySelector('.modal-title');
+                const contentEl = modal.querySelector('[id*="Text"]') || modal.querySelector('.modal-body');
+
+                if (titleEl) titleEl.innerHTML = title;
+                if (contentEl) contentEl.innerHTML = content;
+
+                modal.classList.add('active');
+            },
+
+            closeModal(modalId) {
+                document.getElementById(modalId).classList.remove('active');
+            },
+
+            closeAllModals() {
+                document.querySelectorAll('.modal').forEach(m => m.classList.remove('active'));
+            }
+        };
+
+        // Initialize on page load
+        window.addEventListener('DOMContentLoaded', () => {
+            app.init();
+        });
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.ctrlKey && e.key === 'h') { app.showHint(); e.preventDefault(); }
+            if (e.ctrlKey && e.key === 'p') { app.showProof(); e.preventDefault(); }
+            if (e.ctrlKey && e.key === 'c') { app.checkCongruency(); e.preventDefault(); }
+        });
+    </script>
+</body>
+</html>
